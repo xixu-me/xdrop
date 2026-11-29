@@ -17,13 +17,9 @@ func TestRequiresPatchedGoToolchain(t *testing.T) {
 		t.Skipf("skipping toolchain guard for non-release Go version %q", runtime.Version())
 	}
 
-	if major > 1 || (major == 1 && minor > 26) {
-		return
-	}
-
-	if major == 1 && minor == 26 && patch < 10 {
+	if major < 1 || (major == 1 && (minor < 26 || (minor == 26 && patch < 11))) {
 		t.Fatalf(
-			"Go toolchain %q is below the minimum patched version go1.26.10 required by the security audit",
+			"Go toolchain %q is below the minimum patched version go1.26.11 required by the security audit",
 			runtime.Version(),
 		)
 	}
